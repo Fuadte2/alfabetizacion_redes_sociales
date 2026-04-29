@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Conexión Dorada</title>
+    <link rel="stylesheet" href="../css/stylesEditor.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-avatar"><i class="fa-solid fa-users"></i></div>
+                <div>
+                    <h3 style="font-size: 14px; font-weight: 700;">Editor</h3>
+                    <p style="font-size: 11px; color: var(--text-muted);">Administración</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="indexEditor.html" class="nav-link active"><i class="fa-solid fa-house"></i> Inicio</a><a href="tutoriales-lista.html" class="nav-link "><i class="fa-solid fa-book-open"></i> Gestión de Tutoriales</a><a href="preguntas-lista.html" class="nav-link "><i class="fa-solid fa-message"></i> Banco de Preguntas</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../Inicio_Sesion.html" class="nav-link" style="color: #EF4444;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión</a>
+            </div>
+        </aside>
+        <main class="main-area">
+            
+<header>
+    <div>
+        <h1 style="font-size: 24px; font-weight: 800;">Panel de Control</h1>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Bienvenido al sistema de gestión de alfabetización digital</p>
+    </div>
+    <button class="btn btn-outline"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión</button>
+</header>
+<div class="page-content">
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+            <h3 style="margin-bottom: 12px;">Tutoriales de Redes</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;">Crea y edita guías interactivas para adultos mayores sobre WhatsApp, Facebook y más.</p>
+            <a href="tutoriales-lista.html" class="btn btn-primary">Gestionar Tutoriales</a>
+        </div>
+        <div class="card">
+            <div class="card-icon" style="background: #8B5CF6;"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h3 style="margin-bottom: 12px;">Banco de Preguntas</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;">Diseña los quices que aparecerán al finalizar cada lección para evaluar el aprendizaje.</p>
+            <button class="btn btn-primary" style="background: #8B5CF6;">Gestionar Quices</button>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="display: flex; align-items: center; gap: 10px;"><i class="fa-regular fa-clock" style="color: var(--primary);"></i> Actividad Reciente</h3>
+            <a href="tutoriales-lista.html" style="font-size: 13px; color: var(--primary); text-decoration: none; font-weight: 600;">Ver todo &rarr;</a>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <tbody>
+                    <tr>
+                        <td><div style="display: flex; align-items: center; gap: 12px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary);"></span> Cómo usar WhatsApp</div></td>
+                        <td style="color: var(--text-muted); text-align: right;">15 Abril, 2026</td>
+                    </tr>
+                    <tr>
+                        <td><div style="display: flex; align-items: center; gap: 12px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></span> Crear cuenta de Facebook</div></td>
+                        <td style="color: var(--text-muted); text-align: right;">12 Abril, 2026</td>
+                    </tr>
+                    <tr>
+                        <td><div style="display: flex; align-items: center; gap: 12px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B;"></span> Privacidad en Instagram</div></td>
+                        <td style="color: var(--text-muted); text-align: right;">10 Abril, 2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+        </main>
+    </div>
+</body>
+</html>

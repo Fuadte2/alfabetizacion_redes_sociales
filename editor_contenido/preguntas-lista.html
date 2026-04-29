@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas - Conexión Dorada</title>
+    <link rel="stylesheet" href="../css/stylesEditor.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-avatar"><i class="fa-solid fa-users"></i></div>
+                <div>
+                    <h3 style="font-size: 14px; font-weight: 700;">Editor</h3>
+                    <p style="font-size: 11px; color: var(--text-muted);">Administración</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a>
+                <a href="tutoriales-lista.html" class="nav-link"><i class="fa-solid fa-book-open"></i> Gestión de Tutoriales</a>
+                <a href="preguntas-lista.html" class="nav-link active"><i class="fa-regular fa-message"></i> Banco de Preguntas</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../Inicio_Sesion.html" class="nav-link" style="color: #EF4444;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión</a>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header>
+                <div>
+                    <h1 style="font-size: 24px; font-weight: 800;">Banco de Preguntas</h1>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Gestiona las evaluaciones para los adultos mayores</p>
+                </div>
+                <a href="preguntas-crear.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Crear Nueva Pregunta</a>
+            </header>
+
+            <div class="page-content">
+                <div style="margin-bottom: 20px; display: flex; gap: 12px;">
+                    <select style="width: auto; padding: 8px 16px;">
+                        <option>Todas las Redes Sociales</option>
+                        <option>WhatsApp</option>
+                        <option>Facebook</option>
+                    </select>
+                    <select style="width: auto; padding: 8px 16px;">
+                        <option>Estado</option>
+                        <option>Publicado</option>
+                        <option>Borrador</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">Enunciado de la Pregunta</th>
+                                <th>Red Social</th>
+                                <th>Estado</th>
+                                <th style="text-align: right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 500;">¿Qué icono se usa para adjuntar un archivo en WhatsApp?</td>
+                                <td><span style="display: flex; align-items: center; gap: 8px;"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> WhatsApp</span></td>
+                                <td><span class="badge badge-success" style="background: #E0F2FE; color: #0369A1; border-color: #BAE6FD;">Publicado</span></td>
+                                <td style="text-align: right;">
+                                    <button class="btn btn-outline" style="padding: 6px 10px;"><i class="fa-regular fa-pen-to-square"></i></button>
+                                    <button class="btn btn-outline" style="padding: 6px 10px; color: #EF4444;"><i class="fa-regular fa-trash-can"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">¿Cómo se puede identificar una noticia falsa en Facebook?</td>
+                                <td><span style="display: flex; align-items: center; gap: 8px;"><i class="fa-brands fa-facebook" style="color: #1877F2;"></i> Facebook</span></td>
+                                <td><span class="badge badge-warning" style="background: #FEF3C7; color: #92400E; border-color: #FDE68A;">Borrador</span></td>
+                                <td style="text-align: right;">
+                                    <button class="btn btn-outline" style="padding: 6px 10px;"><i class="fa-regular fa-pen-to-square"></i></button>
+                                    <button class="btn btn-outline" style="padding: 6px 10px; color: #EF4444;"><i class="fa-regular fa-trash-can"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

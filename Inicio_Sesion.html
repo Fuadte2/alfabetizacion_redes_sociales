@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+    body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    height: 100vh;
+    display: flex;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+
+.login-section {
+    width: 45%;
+    background: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 420px; /* 🔥 MÁS GRANDE */
+    text-align: center;
+}
+
+
+.logo {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+
+h1 {
+    font-size: 52px; /* 🔥 MÁS GRANDE */
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+
+label {
+    display: block;
+    text-align: left;
+    font-size: 18px; /* 🔥 MÁS GRANDE */
+    margin-top: 20px;
+}
+
+
+input {
+    width: 100%;
+    padding: 16px; 
+    border: 1px solid #ccc;
+    margin-top: 8px;
+    font-size: 18px;
+    border-radius: 10px;
+}
+
+
+.login-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 18px;
+    background: #3f51b5;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 20px; /* 🔥 MÁS GRANDE */
+    border-radius: 12px;
+}
+
+
+.register {
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+
+.image-section {
+    width: 55%;
+    height: 100vh;
+    background: linear-gradient(135deg, #60a5fa, #93c5fd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .login-section, .image-section {
+        width: 100%;
+    }
+}
+
+/* 🌄 contenedor debe ser relativo */
+.image-section {
+    position: relative;
+    overflow: hidden; /* 🔥 importante para que desaparezcan */
+}
+
+
+.bubble {
+    position: absolute;
+    bottom: -60px;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    animation: subir 6s linear infinite;
+
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(255,255,255,0.1) 40%, transparent 70%);
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+
+.bubble img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.bubble::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 5px;
+    height: 5px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+}
+
+
+.b1 { left: 5%;  width: 75px; height: 75px; animation-duration: 6s; }
+.b2 { left: 25%; width: 85px; height: 85px; animation-duration: 8s; }
+.b3 { left: 45%; width: 80px; height: 80px; animation-duration: 7s; }
+.b4 { left: 65%; width: 90px; height: 90px; animation-duration: 9s; }
+.b5 { left: 85%; width: 78px; height: 78px; animation-duration: 6.5s; }
+
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0.7;
+    }
+
+    80% {
+        transform: translateY(-80vh) scale(0.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(0.9); 
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+   
+    <div class="login-section">
+        <div class="login-box">
+
+            <div class="logo">CONEXIÓN DORADA</div>
+
+            <h1>Bienvenidos</h1>
+
+        
+
+           
+
+            <label>USUARIO</label>
+            <input type="text">
+
+            <label>CONTRASEÑA</label>
+            <input type="password">
+
+            
+
+            <button class="login-btn">INICIAR SESION</button>
+
+            <div class="register"   >
+                No tienes cuenta? <a href="#">Registrate</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="image-section">
+        <img src="img/Logo-2.png" alt="Imagen">
+        <div class="bubbles">
+
+            <div class="bubble b1"><img src="img/facebook.png"></div>
+            <div class="bubble b2"><img src="img/whatsapp.png"></div>
+            <div class="bubble b3"><img src="img/youtube.png"></div>
+            <div class="bubble b4"><img src="img/tiktok.png"></div>
+            <div class="bubble b5"><img src="img/messenger.png"></div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

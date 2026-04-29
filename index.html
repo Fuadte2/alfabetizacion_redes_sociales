@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectados - Inicio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url("img/paisaje 3.png") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Georgia', serif;
+        }
+        .glass-effect {
+            background: rgba(230, 211, 179, 0.9);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="h-screen overflow-hidden flex flex-col">
+
+    <nav class="glass-effect w-[90%] mx-auto mt-5 p-4 rounded-2xl flex justify-around shadow-lg border border-white/20">
+        <a href="#" class="text-amber-900 font-bold text-xl hover:scale-105 transition">Inicio</a>
+        <a href="#" class="text-amber-900 font-bold text-xl hover:scale-105 transition">Guías</a>
+        <a href="#" id="btn-progreso" class="text-amber-900 font-bold text-xl hover:scale-105 transition">Mi Progreso: <span id="puntos-usuario">0</span> pts</a>
+    </nav>
+
+    <header class="text-center mt-12 px-4">
+        <h1 class="text-5xl md:text-6xl font-bold text-amber-100 drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
+            ¿Qué Red Social Desea Conocer?
+        </h1>
+    </header>
+
+    <main class="flex flex-wrap justify-center gap-10 mt-16 px-10">
+
+        <a href="sector_facebook.html" class="group flex flex-col items-center focus:outline-none focus:ring-4 focus:ring-amber-400 rounded-3xl p-2">
+            <div class="bg-white p-1 rounded-[25px] shadow-2xl transition-transform group-hover:scale-110 group-active:scale-95">
+                <img src="img/facebook.png" alt="Facebook" class="w-32 h-32 rounded-[20px] object-cover">
+            </div>
+            <p class="mt-4 text-2xl font-bold text-white drop-shadow-md">Facebook</p>
+        </a>
+
+        <button onclick="seleccionarRed('Instagram')" class="group flex flex-col items-center focus:outline-none">
+            <div class="bg-white p-1 rounded-[25px] shadow-2xl transition-transform group-hover:scale-110">
+                <img src="img/instagram.png" alt="Instagram" class="w-32 h-32 rounded-[20px] object-cover">
+            </div>
+            <p class="mt-4 text-2xl font-bold text-white drop-shadow-md">Instagram</p>
+        </button>
+
+        <button onclick="seleccionarRed('WhatsApp')" class="group flex flex-col items-center focus:outline-none">
+            <div class="bg-white p-1 rounded-[25px] shadow-2xl transition-transform group-hover:scale-110">
+                <img src="img/whatsapp.png" alt="WhatsApp" class="w-32 h-32 rounded-[20px] object-cover">
+            </div>
+            <p class="mt-4 text-2xl font-bold text-white drop-shadow-md">WhatsApp</p>
+        </button>
+
+        <button onclick="seleccionarRed('TikTok')" class="group flex flex-col items-center focus:outline-none">
+            <div class="bg-white p-1 rounded-[25px] shadow-2xl transition-transform group-hover:scale-110">
+                <img src="img/tiktok.png" alt="TikTok" class="w-32 h-32 rounded-[20px] object-cover">
+            </div>
+            <p class="mt-4 text-2xl font-bold text-white drop-shadow-md">TikTok</p>
+        </button>
+
+    </main>
+
+    <script>
+        function seleccionarRed(nombre) {
+            console.log("Cargando lecciones de: " + nombre);
+            // Aquí irá la lógica para consultar a la base de datos qué niveles tiene desbloqueados el usuario
+            // Por ahora, solo redireccionamos
+            window.location.href = `sector_${nombre.toLowerCase()}.html`;
+        }
+
+        // Simulación de carga de datos desde DB
+        window.onload = () => {
+            const puntosGuardados = localStorage.getItem('puntos') || 0;
+            document.getElementById('puntos-usuario').innerText = puntosGuardados;
+        };
+    </script>
+
+</body>
+</html>

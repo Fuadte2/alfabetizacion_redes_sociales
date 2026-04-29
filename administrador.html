@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conexión Dorada - Panel de Administración</title>
+<link rel="stylesheet" href="/css/stylesAdmin.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+
+
+<!-- ===== APP ===== -->
+<div id="app-screen" style="display:block;">
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">🤝</div>
+        <div class="sidebar-logo-text">CONEXIÓN<br>DORADA</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" onclick="navigate('dashboard', this)">
+          <i class="fas fa-home"></i> Inicio
+        </div>
+        <div class="nav-item" onclick="navigate('users', this)">
+          <i class="fas fa-users"></i> Usuarios
+        </div>
+        <div class="nav-item" onclick="navigate('content', this)">
+          <i class="fas fa-book"></i> Contenido
+        </div>
+        <div class="nav-item" onclick="navigate('quiz', this)">
+          <i class="fas fa-question-circle"></i> Quiz
+        </div>
+        <div class="nav-item" onclick="navigate('reports', this)">
+          <i class="fas fa-chart-bar"></i> Reportes
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="nav-item" onclick="doLogout()">
+          <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <i class="fas fa-bars hamburger"></i>
+        </div>
+        <div class="topbar-right">
+          <div class="admin-avatar"><i class="fas fa-user"></i></div>
+          <span class="admin-name">Administrador</span>
+          <i class="fas fa-chevron-down admin-chevron"></i>
+        </div>
+      </div>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+
+        <!-- DASHBOARD -->
+        <div class="page active" id="page-dashboard">
+          <div class="welcome-text">
+            <h2>Bienvenido, Administrador</h2>
+            <p>Aquí tienes un resumen general del sistema.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon blue"><i class="fas fa-user"></i></div>
+                <div>
+                  <div class="stat-number">120</div>
+                  <div class="stat-label">Usuarios registrados</div>
+                </div>
+              </div>
+              <div class="stat-link">Ver más</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon green"><i class="fas fa-chart-line"></i></div>
+                <div>
+                  <div class="stat-number">65%</div>
+                  <div class="stat-label">Progreso promedio</div>
+                </div>
+              </div>
+              <div class="stat-link">Ver más</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon purple"><i class="fas fa-gamepad"></i></div>
+                <div>
+                  <div class="stat-number">85</div>
+                  <div class="stat-label">Actividades completadas</div>
+                </div>
+              </div>
+              <div class="stat-link">Ver más</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon orange"><i class="fas fa-clipboard-check"></i></div>
+                <div>
+                  <div class="stat-number">45</div>
+                  <div class="stat-label">Quiz realizados</div>
+                </div>
+              </div>
+              <div class="stat-link">Ver más</div>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom">
+            <div class="card">
+              <div class="card-title">Actividad reciente</div>
+              <table>
+                <thead>
+                  <tr><th>Usuario</th><th>Actividad</th><th>Fecha</th><th>Progreso</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>María López</td>
+                    <td>Completó tutorial de WhatsApp</td>
+                    <td>26/04/2026</td>
+                    <td><div class="progress-bar"><div class="progress-fill green" style="width:80%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Juan Pérez</td>
+                    <td>Realizó quiz de Facebook</td>
+                    <td>26/04/2026</td>
+                    <td><div class="progress-bar"><div class="progress-fill blue" style="width:60%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Ana Gómez</td>
+                    <td>Completó tutorial de YouTube</td>
+                    <td>26/04/2026</td>
+                    <td><div class="progress-bar"><div class="progress-fill green" style="width:90%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Carlos Ruiz</td>
+                    <td>Realizó quiz de TikTok</td>
+                    <td>26/04/2026</td>
+                    <td><div class="progress-bar"><div class="progress-fill blue" style="width:50%"></div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-title">Usuarios por rol</div>
+              <div class="donut-wrap">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#e8e8e8" stroke-width="16"/>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#1E3A8A" stroke-width="16"
+                    stroke-dasharray="199 40" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#10B981" stroke-width="16"
+                    stroke-dasharray="30 209" stroke-dashoffset="-199" transform="rotate(-90 50 50)"/>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#F59E0B" stroke-width="16"
+                    stroke-dasharray="10 229" stroke-dashoffset="-229" transform="rotate(-90 50 50)"/>
+                </svg>
+                <div class="donut-legend">
+                  <div class="legend-item"><div class="legend-dot" style="background:#1E3A8A"></div> Usuarios <strong style="margin-left:4px">(100)</strong></div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#10B981"></div> Editores <strong style="margin-left:4px">(15)</strong></div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div> Administradores <strong style="margin-left:4px">(5)</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="page" id="page-users">
+          <div class="page-header">
+            <div>
+              <h2>Gestión de Usuarios</h2>
+              <p>Administra los usuarios registrados en el sistema.</p>
+            </div>
+            <button class="btn-primary"><i class="fas fa-plus"></i> Nuevo usuario</button>
+          </div>
+          <div class="card">
+            <div class="table-controls">
+              <div class="search-input-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Buscar usuario...">
+              </div>
+              <select class="filter-select"><option>Todos</option><option>Activo</option><option>Inactivo</option></select>
+            </div>
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Nombre</th><th>Correo electrónico</th><th>Rol</th><th>Estado</th><th>Acción</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td><td>María López</td><td>maria.lopez@email.com</td><td>Usuario</td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div class="toggle on"></div>
+                      <div class="action-btns">
+                        <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td><td>Juan Pérez</td><td>juan.perez@email.com</td><td>Usuario</td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div class="toggle on"></div>
+                      <div class="action-btns">
+                        <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td><td>Ana Gómez</td><td>ana.gomez@email.com</td><td>Usuario</td>
+                  <td><span class="badge-inactive">Inactivo</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div class="toggle off"></div>
+                      <div class="action-btns">
+                        <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td><td>Carlos Ruiz</td><td>carlos.ruiz@email.com</td><td>Editor</td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div class="toggle on"></div>
+                      <div class="action-btns">
+                        <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5</td><td>Laura Díaz</td><td>laura.diaz@email.com</td><td>Usuario</td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div class="toggle on"></div>
+                      <div class="action-btns">
+                        <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="pag-btn"><i class="fas fa-chevron-left" style="font-size:10px"></i></button>
+              <button class="pag-btn active">1</button>
+              <button class="pag-btn">2</button>
+              <button class="pag-btn">3</button>
+              <button class="pag-btn"><i class="fas fa-chevron-right" style="font-size:10px"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="page" id="page-content">
+          <div class="page-header">
+            <div>
+              <h2>Gestión de Contenido</h2>
+              <p>Administra los tutoriales y materiales educativos.</p>
+            </div>
+            <button class="btn-primary"><i class="fas fa-plus"></i> Nuevo tutorial</button>
+          </div>
+          <div class="card">
+            <table>
+              <thead>
+                <tr><th>Título</th><th>Red Social</th><th>Tipo</th><th>Estado</th><th>Acción</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cómo crear una cuenta en Facebook</td>
+                  <td>Facebook</td>
+                  <td><span class="badge-type">Tutorial</span></td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      <button class="action-btn edit"><i class="fas fa-copy"></i></button>
+                      <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Enviar mensajes en WhatsApp</td>
+                  <td>WhatsApp</td>
+                  <td><span class="badge-type">Tutorial</span></td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      <button class="action-btn edit"><i class="fas fa-copy"></i></button>
+                      <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Subir videos a YouTube</td>
+                  <td>YouTube</td>
+                  <td><span class="badge-type">Tutorial</span></td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      <button class="action-btn edit"><i class="fas fa-copy"></i></button>
+                      <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ver videos en TikTok</td>
+                  <td>TikTok</td>
+                  <td><span class="badge-type">Tutorial</span></td>
+                  <td><span class="badge-inactive">Inactivo</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      <button class="action-btn edit"><i class="fas fa-copy"></i></button>
+                      <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Privacidad y seguridad en Facebook</td>
+                  <td>Facebook</td>
+                  <td><span class="badge-type" style="background:#FFF7E0;color:#F59E0B">Guía</span></td>
+                  <td><span class="badge-active">Activo</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn edit"><i class="fas fa-pen"></i></button>
+                      <button class="action-btn edit"><i class="fas fa-copy"></i></button>
+                      <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="pag-btn"><i class="fas fa-chevron-left" style="font-size:10px"></i></button>
+              <button class="pag-btn active">1</button>
+              <button class="pag-btn">2</button>
+              <button class="pag-btn"><i class="fas fa-chevron-right" style="font-size:10px"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="page" id="page-quiz">
+          <div class="page-header">
+            <div>
+              <h2>Quiz</h2>
+              <p>Gestiona las evaluaciones del sistema.</p>
+            </div>
+            <button class="btn-primary"><i class="fas fa-plus"></i> Nuevo quiz</button>
+          </div>
+          <div class="quiz-grid">
+            <div class="quiz-card">
+              <h3>Quiz de WhatsApp</h3>
+              <div class="quiz-meta">Red Social: WhatsApp • Dificultad: Básico</div>
+              <div class="quiz-stats">
+                <div class="quiz-stat-item"><span>45</span><span>Realizados</span></div>
+                <div class="quiz-stat-item"><span>80%</span><span>Promedio</span></div>
+              </div>
+            </div>
+            <div class="quiz-card">
+              <h3>Quiz de Facebook</h3>
+              <div class="quiz-meta">Red Social: Facebook • Dificultad: Básico</div>
+              <div class="quiz-stats">
+                <div class="quiz-stat-item"><span>38</span><span>Realizados</span></div>
+                <div class="quiz-stat-item"><span>60%</span><span>Promedio</span></div>
+              </div>
+            </div>
+            <div class="quiz-card">
+              <h3>Quiz de YouTube</h3>
+              <div class="quiz-meta">Red Social: YouTube • Dificultad: Intermedio</div>
+              <div class="quiz-stats">
+                <div class="quiz-stat-item"><span>29</span><span>Realizados</span></div>
+                <div class="quiz-stat-item"><span>90%</span><span>Promedio</span></div>
+              </div>
+            </div>
+            <div class="quiz-card">
+              <h3>Quiz de TikTok</h3>
+              <div class="quiz-meta">Red Social: TikTok • Dificultad: Avanzado</div>
+              <div class="quiz-stats">
+                <div class="quiz-stat-item"><span>21</span><span>Realizados</span></div>
+                <div class="quiz-stat-item"><span>50%</span><span>Promedio</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div class="page" id="page-reports">
+          <div class="reports-header">
+            <div>
+              <h2>Reportes y Estadísticas</h2>
+              <p style="font-size:11px;color:#888">Visualiza el progreso y resultados de los usuarios.</p>
+            </div>
+            <select class="period-select"><option>Últimos 30 días</option><option>Últimos 7 días</option><option>Este mes</option></select>
+          </div>
+          <div class="reports-grid">
+            <div class="card">
+              <div class="card-title">Progreso de aprendizaje</div>
+              <div class="bar-chart">
+                <div class="bar-group">
+                  <div class="bar-value">70%</div>
+                  <div class="bar" style="height:70px;background:#1E3A8A;"></div>
+                  <div class="bar-label">Facebook</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-value">80%</div>
+                  <div class="bar" style="height:80px;background:#EF4444;"></div>
+                  <div class="bar-label">WhatsApp</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-value">65%</div>
+                  <div class="bar" style="height:65px;background:#10B981;"></div>
+                  <div class="bar-label">YouTube</div>
+                </div>
+                <div class="bar-group">
+                  <div class="bar-value">60%</div>
+                  <div class="bar" style="height:60px;background:#8B5CF6;"></div>
+                  <div class="bar-label">TikTok</div>
+                </div>
+              </div>
+              <div style="margin-top:16px">
+                <div class="card-title">Resultados de evaluaciones</div>
+                <table>
+                  <thead>
+                    <tr><th>Usuario</th><th>Quiz</th><th>Puntaje</th><th>Fecha</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>María López</td><td>Quiz de WhatsApp</td><td>80%</td><td>26/04/2026</td></tr>
+                    <tr><td>Juan Pérez</td><td>Quiz de Facebook</td><td>60%</td><td>26/04/2026</td></tr>
+                    <tr><td>Ana Gómez</td><td>Quiz de YouTube</td><td>90%</td><td>26/04/2026</td></tr>
+                    <tr><td>Carlos Ruiz</td><td>Quiz de TikTok</td><td>50%</td><td>26/04/2026</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-title">Resumen general</div>
+              <div class="summary-item">
+                <div class="summary-icon blue"><i class="fas fa-user"></i></div>
+                <div class="summary-info">
+                  <span class="summary-num">95</span>
+                  <span class="summary-lbl">Usuarios activos</span>
+                </div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-icon green"><i class="fas fa-question-circle"></i></div>
+                <div class="summary-info">
+                  <span class="summary-num">45</span>
+                  <span class="summary-lbl">Quiz realizados</span>
+                </div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-icon orange"><i class="fas fa-star"></i></div>
+                <div class="summary-info">
+                  <span class="summary-num">65%</span>
+                  <span class="summary-lbl">Promedio de puntaje</span>
+                </div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-icon purple"><i class="fas fa-medal"></i></div>
+                <div class="summary-info">
+                  <span class="summary-num">30</span>
+                  <span class="summary-lbl">Insignias otorgadas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end page-content -->
+    </div><!-- end main-content -->
+  </div><!-- end app-layout -->
+</div><!-- end app-screen -->
+
+<script>
+
+
+  function navigate(page, el) {
+    // Update nav
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    // Show page
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+  }
+
+  // Toggle buttons
+  document.querySelectorAll('.toggle').forEach(toggle => {
+    toggle.addEventListener('click', function() {
+      this.classList.toggle('on');
+      this.classList.toggle('off');
+    });
+  });
+
+  // Pagination
+  document.querySelectorAll('.pag-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const parent = this.closest('.pagination');
+      parent.querySelectorAll('.pag-btn').forEach(b => b.classList.remove('active'));
+      if (!this.querySelector('i')) this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

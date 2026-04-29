@@ -1,0 +1,77 @@
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+
+    background: url("img/paisaje\ 3.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 100vh;        
+    overflow: hidden;    
+}
+
+
+.navbar {
+    width: 90%;
+    margin: 20px auto;
+    background: #e6d3b3;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 20px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #4b3b2b;
+}
+
+
+.titulo {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 50px;
+    color: #f5deb3;
+    text-shadow: 2px 2px 5px black;
+}
+
+
+.iconos {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 60px;
+}
+
+
+.icono {
+    text-align: center;
+    text-decoration: none; /* 🔥 quita subrayado */
+    color: inherit;       /* 🔥 mantiene color del texto */
+    display: inline-block;
+}
+
+.icono img {
+    width: 120px;
+    height: 120px;
+
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4),
+                inset 0 4px 6px rgba(255,255,255,0.3);
+
+    transition: 0.3s;
+}
+
+.icono:hover img {
+    transform: scale(1.2);
+}
+
+
+.icono p {
+    margin-top: 10px;
+    font-size: 20px;
+    color: white;
+    text-shadow: 1px 1px 3px black;
+}
